@@ -1,0 +1,27 @@
+Host *
+    ForwardX11 no
+    ForwardX11Trusted no
+    Compression yes
+    ForwardAgent yes
+    ServerAliveInterval 60
+
+#  ProxyCommand ssh -qxT ssh3 nc %h %p
+#  ProxyCommand ssh -W %h:%p ssh3
+Include ./arl_config
+
+Host home
+    HostName duckling.manntle.us
+    Port 27330
+    ExitOnForwardFailure yes
+    LocalForward 9090 duckling.groot:9090 
+    DynamicForward 8181
+    ControlMaster auto
+    ControlPath /tmp/.ssh_%h_%p_%r
+
+Host unifi.groot
+    User root
+    ForwardAgent no
+    IdentityFile ~/.ssh/udm
+
+Match all
+Include ~/.ssh/1password.conf

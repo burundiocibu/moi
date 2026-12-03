@@ -1,0 +1,73 @@
+#======================================================================
+# arl_config
+
+Host ssh_gw
+    # Only IP addresses work from the wired open-net
+    #HostName 10.14.6.53 # ssh1
+    #HostName 10.14.6.54 # ssh2
+    HostName ssh1.arlut.utexas.edu
+    #HostName ssh2.arlut.utexas.edu
+
+Host arl
+    ProxyJump ssh_gw
+    HostName sgl-aws-gw
+    ExitOnForwardFailure yes
+    DynamicForward 8080
+    PubkeyAuthentication no
+    ServerAliveInterval 60
+    ControlMaster auto
+    ControlPath ~/.ssh/tekcos/.ssh_%h_%p_%r
+    # RDP to pubwin2
+    LocalForward 3389  sgl-pubwin2.arlut.utexas.edu:3389
+    # These three are for thunderbird/ldap
+    LocalForward 27143 exchange.arlut.utexas.edu:143
+    LocalForward 27587 mail.arlut.utexas.edu:587
+    LocalForward 27389 newphonebook.arlut.utexas.edu:389
+
+Host sgl-aws-gw
+    User littlej
+    ProxyJump arl
+
+# remember access to these hosts requires a yk press
+Host clau* nogle nokkel graffa arall oscar sgl-git ai-*
+    User littlej
+    ProxyJump arl
+    IdentityAgent ~/.ssh/ykagent.sock
+    IdentityFile ~/.ssh/id_piv82.pub
+    IdentitiesOnly yes
+    IdentityAgent none
+
+Host node*
+     ProxyJump arl-ai-gw
+
+Host claws-archive-test
+    HostName 10.15.79.29
+    ProxyCommand ssh -W %h:%p clau
+
+Host jitsi-gw
+    ProxyJump arl-gw
+    HostName sgl-aws-gw
+    ExitOnForwardFailure yes
+    LocalForward 10002 sgl-aws-gw:10002
+
+Host arl-ai-gw
+    ProxyJump arl
+    HostName ai-head.arlut.utexas.edu
+    ExitOnForwardFailure yes
+    # ai ipmi
+    LocalForward 30001 192.168.14.1:443 # ai-login1
+    LocalForward 30002 192.168.14.2:443 # ai-login2
+    LocalForward 30010 192.168.14.10:443 # node01
+    LocalForward 30011 192.168.14.11:443 # node02
+    LocalForward 30012 192.168.14.12:443 # node03
+    LocalForward 30251 192.168.14.251:443 # storage1
+    LocalForward 30252 192.168.14.252:443 # storage2
+    # prometheus
+    LocalForward 39095 storage2.internalnet:9095
+    #netdata
+    LocalForward 38125 node03.internalnet:8125
+    # model forwards
+    LocalForward 30086 node02.internalnet:9086 # comfyui
+    ServerAliveInterval 60
+    ControlMaster auto
+    ControlPath /tmp/.ssh_%h_%p_%r

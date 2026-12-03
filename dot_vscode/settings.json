@@ -1,0 +1,32 @@
+{
+  // Stop the file watcher from watching anything under the workspace
+  "files.watcherExclude": {
+    "**": true
+  },
+
+  // Keep search and Quick Open (Cmd+P) from crawling everything
+  "search.exclude": {
+    "Library/**": true,
+    "Pictures/**": true,
+    "Music/**": true,
+    "Movies/**": true,
+    "**/node_modules/**": true,
+    "**/.venv/**": true,
+    "**/.cache/**": true
+  },
+  "search.followSymlinks": false,
+
+  // Hide these from the Explorer tree (also skipped by search)
+  "files.exclude": {
+    "Library": true,
+    ".Trash": true
+  },
+
+  // Git: don't hunt for repos in subdirectories
+  "git.autoRepositoryDetection": false,
+  "git.openRepositoryInParentFolders": "never",
+
+  // Pylance indexes the whole workspace by default
+  "python.analysis.indexing": false,
+  "python.analysis.exclude": ["**"]
+}

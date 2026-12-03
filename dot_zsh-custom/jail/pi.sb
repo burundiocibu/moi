@@ -1,0 +1,35 @@
+; ~/.zsh-custom/jail/pi.sb
+(version 1)
+(allow default)
+
+(deny file-write*)
+
+(allow file-write*
+  (subpath (param "WORK"))
+  (subpath (string-append (param "HOME") "/.pi"))
+  (subpath (string-append (param "HOME") "/.claude"))
+  (subpath (string-append (param "HOME") "/.npm/_logs"))
+  (subpath (string-append (param "HOME") "/.npm/_cacache"))
+  (subpath (string-append (param "HOME") "/.local/state/claude"))
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders")
+  (literal "/dev/null") (literal "/dev/tty") (literal "/dev/ptmx")
+  (regex #"^/dev/ttys[0-9]+$"))
+
+(deny file-write*
+  (subpath (string-append (param "HOME") "/.pi/agent/extensions"))
+  (subpath (string-append (param "HOME") "/.pi/agent/npm"))
+  (literal (string-append (param "HOME") "/.pi/agent/settings.json"))
+  (regex #"/\.git/hooks/")
+  (regex #"/\.envrc$")
+  (regex #"/\.venv$"))
+
+(deny file-read*
+  (subpath (string-append (param "HOME") "/.ssh"))
+  (subpath (string-append (param "HOME") "/.aws"))
+  (subpath (string-append (param "HOME") "/.gnupg"))
+  (subpath (string-append (param "HOME") "/.config/gh"))
+  (literal (string-append (param "HOME") "/.netrc")))
+
+(allow file-read* file-write*
+  (literal "/Users/littlej/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"))

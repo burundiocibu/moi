@@ -1,0 +1,16 @@
+# This is Git's per-user configuration file.
+[user]
+	name = Jon Little
+	email = burundiocibu@gmail.com
+	signingkey = ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDfo39WA4CG8NuWTMK9ADGcgzGIxioqCzGNZ+AceReFmAH+Ki24CLtyBD7prkp4dOfe1QbzcGzLr9nTnbU92OfMGzdQXrMb+ye3J1bkxETNxq+jjQ9ocZJab70gUiJAyEz+yDQYH/1h+rEzxz1j1DrvlpUq5AdT1UzbBIWVvzdTOf5SNBk5NTp+TZ+Ve0sDClyjkyyA4nu42CDZwq6CpPUphXoQiXPUT1GaaYX2ujJppsZjUcDdRBSAkoOLr5kuTu+6WdM4D6nZNVKRAASITjZGOswsvXIolE4Pc/QP8zabsfZzp6sdxhvMITOqJJG38oCcGbN9NmoDoY5f4KvYBzv7kjv18uUOb6mTIXYOFV6oPCNXwo+2mFwKh/nNnLl4S1kGocCLLmmgJFhMSmy869tfg1Mp9BxltvMch4j6KcXvLWKDu2MtMkbE2n0TA9e6vYBnNW6Y7/m5uyaz2/09epUxbcOhcnRBDkq3fKfgKEzstFdI0ed4G/XcJbR3R/4NWeM=
+# Please adapt and uncomment the following lines:
+#	name = Jon Little
+#	email = burundiocibu@gmail.com
+[init]
+	defaultBranch = main
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+[commit]
+	gpgsign = true

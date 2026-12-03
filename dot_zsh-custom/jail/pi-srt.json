@@ -1,0 +1,11 @@
+{
+  "filesystem": {
+    "denyRead":  ["~/.ssh", "~/.aws", "~/.gnupg", "~/.config/gh", "~/.netrc"],
+    "allowWrite": [".", "~/.pi", "/tmp"],
+    "denyWrite": []
+  },
+  "network": {
+    "allowedDomains": ["openrouter.ai", "registry.npmjs.org", "github.com", "*.github.com"],
+    "deniedDomains": []
+  }
+}
