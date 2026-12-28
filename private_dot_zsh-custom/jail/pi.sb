@@ -1,0 +1,59 @@
+; ~/.zsh-custom/jail/pi.sb
+(version 1)
+(allow default)
+
+(deny file-write*)
+
+(allow file-write*
+  (subpath (param "WORK"))
+  ; pi runtime state only (not AGENTS.md, skills, extensions, bin, install, git)
+  (subpath (string-append (param "HOME") "/.pi/agent/sessions"))
+  (subpath (string-append (param "HOME") "/.pi/agent/tmp"))
+  (literal (string-append (param "HOME") "/.pi/agent/auth.json"))
+  (literal (string-append (param "HOME") "/.pi/agent/mcp-auth.json"))
+  (literal (string-append (param "HOME") "/.pi/agent/models-store.json"))
+  (literal (string-append (param "HOME") "/.pi/agent/trust.json"))
+  (literal (string-append (param "HOME") "/.pi/agent/crashes.json"))
+  (literal (string-append (param "HOME") "/.pi/agent/mcp.log"))
+  (literal (string-append (param "HOME") "/.pi/agent/pi-debug.log"))
+  ; proper-lockfile lock dirs (<file>.lock)
+  (subpath (string-append (param "HOME") "/.pi/agent/auth.json.lock"))
+  (subpath (string-append (param "HOME") "/.pi/agent/mcp-auth.json.lock"))
+  (subpath (string-append (param "HOME") "/.pi/agent/models-store.json.lock"))
+  (subpath (string-append (param "HOME") "/.pi/agent/trust.json.lock"))
+  (subpath (string-append (param "HOME") "/.pi/agent/settings.json.lock"))
+  (subpath (string-append (param "HOME") "/.claude"))
+  (subpath (string-append (param "HOME") "/.npm/_logs"))
+  (subpath (string-append (param "HOME") "/.npm/_cacache"))
+  (subpath (string-append (param "HOME") "/.local/state/claude"))
+  (subpath (string-append (param "HOME") "/Library/Caches/esphome"))
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders")
+  (literal "/dev/null") (literal "/dev/tty") (literal "/dev/ptmx")
+  (regex #"^/dev/ttys[0-9]+$")
+  (regex #"^/dev/fd/"))
+
+(deny file-write*
+  (subpath (string-append (param "HOME") "/.pi/agent/extensions"))
+  (subpath (string-append (param "HOME") "/.pi/agent/npm"))
+  (literal (string-append (param "HOME") "/.pi/agent/settings.json"))
+  (regex #"/\.git/hooks/")
+  (regex #"/\.envrc$")
+  (regex #"/\.venv$"))
+
+; Ways to run code outside the sandbox or make it persist
+(deny process-exec
+  (literal "/usr/bin/osascript")      ; can tell Terminal to run anything
+  (literal "/usr/bin/open")           ; open -a Terminal x.command
+  (literal "/bin/launchctl")
+  (literal "/usr/bin/sudo"))
+
+(deny file-read*
+  (subpath (string-append (param "HOME") "/.ssh"))
+  (subpath (string-append (param "HOME") "/.aws"))
+  (subpath (string-append (param "HOME") "/.gnupg"))
+  (subpath (string-append (param "HOME") "/.config/gh"))
+  (literal (string-append (param "HOME") "/.netrc")))
+
+(allow file-read* file-write*
+  (literal "/Users/littlej/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"))
