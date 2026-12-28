@@ -3,26 +3,13 @@
 # notes on my home dir repo
 This is my home dir. There are many others that are like it. This one is mine.
 
-## Initializing the bare repo
-```zsh
-alias gh='git --git-dir=$HOME/.home --work-tree=$HOME'
-gh init --bare
-gh config --local status.showUntrackedFiles no
-gh add ...
-gh commit 
-gh remote add origin git@github.com:burundiocibu/home.git
-# gh remote add origin git@sgl-git.arlut.utexas.edu:littlej/home.git
-gh push
-```
 ## Initializing a new machine
 ```zsh
-sudo apt install zsh git
+sudo apt install zsh git chezmoi
+# brew install chezmoi zsh git
 sudo usermod -s /usr/bin/zsh littlej
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-git clone --bare git@github.com:burundiocibu/home.git "$HOME/.home"
-alias gh='git --git-dir=$HOME/.home --work-tree=$HOME'
-gh config --local status.showUntrackedFiles no
-gh checkout
+chezmoi init --ssh git@github.com:burundiocibu/moi.git
 ```
 
 ## Using yubey cert for ssh auth
