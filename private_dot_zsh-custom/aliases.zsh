@@ -14,3 +14,5 @@ fi
 alias load-idf="source /Users/littlej/.espressif/tools/activate_idf_v5.5.3.sh"
 
 alias dq='noglob dq'
+
+alias cm=chezmoi

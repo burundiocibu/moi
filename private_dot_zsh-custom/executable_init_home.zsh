@@ -1,21 +1,3 @@
-export LESS="-FXR"
-export PAGER=less
-export EDIT=vi
-export EDITOR=vi
-export ZSH_CUSTOM=$HOME/.zsh-custom
-
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
-
-[ -z "$INITIAL_PATH" ] && export INITIAL_PATH=$PATH
-
-export PATH=".:$HOME/.local/bin:$PATH"
-
-export HOMEBREW_AUTO_UPDATE_SECS=86400
-
-which lesspipe >/dev/null && eval `lesspipe`
-
-export PICO_SDK_PATH=$HOME/git/pico-sdk
-
 function init_home
 {
     ssh-keygen -R ${1}
@@ -32,9 +14,4 @@ git --git-dir=$HOME/.home/ --work-tree=$HOME config --local status.showUntracked
 chmod go-rwx ~/.zsh-custom
 sudo usermod -s /usr/bin/zsh littlej
 EOF
-}
-
-function gh
-{
-    /usr/bin/git --git-dir=$HOME/.home/ --work-tree=$HOME "$@"
 }

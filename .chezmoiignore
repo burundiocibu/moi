@@ -5,7 +5,7 @@ README.md
 TODO.md
 .DS_Store
 **/.DS_Store
-~/.oh-my-zsh/cache
+~/.oh-my-zsh/cache/**
 ~/.env
 
 # macOS-only ignores (Linux files to skip on macOS)
