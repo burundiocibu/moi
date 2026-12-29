@@ -5,8 +5,9 @@ readme.md
 TODO.md
 .DS_Store
 **/.DS_Store
-~/.oh-my-zsh/cache/**
-~/.env
+.oh-my-zsh/cache/*
+.env
+.oh-my-zsh/cache/completions
 proxy.pac
 bookmarks.json
 
