@@ -75,6 +75,9 @@ plugins=(
     zsh-syntax-highlighting
 )
 
+# oh-my-zsh creates this with the system umask, then rejects it if group-writable
+mkdir -p "$ZSH/cache/completions" && chmod go-w "$ZSH/cache/completions"
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
