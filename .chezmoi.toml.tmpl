@@ -1,0 +1,8 @@
+# Ubuntu's default umask of 002 makes directories group-writable, which
+# oh-my-zsh rejects as insecure.
+umask = 0o022
+{{ if eq .chezmoi.os "darwin" }}
+[edit]
+	command = "code"
+	args = ["--wait"]
+{{ end -}}
