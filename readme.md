@@ -3,12 +3,17 @@
 # notes on my home dir repo
 This is my home dir. There are many others that are like it. This one is mine.
 
+These are dotfiles managed by chezmoi. This repo is the source directory chezmoi uses, not a home directory: `chezmoi apply`
+renders it into `~`, and editing a file here changes nothing until
+`apply` runs. The chezmoi attributes encoded in the filenames - `dot_`,
+`private_`, `.tmpl` and the rest - are documented by `chezmoi help`,
+which is the authority on them, not this file.
+
 ## Initializing a new machine
 ```zsh
 sudo apt install zsh git chezmoi
 # brew install chezmoi zsh git
 sudo usermod -s /usr/bin/zsh littlej
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 chezmoi init --ssh git@github.com:burundiocibu/moi.git
 ```
 

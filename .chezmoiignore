@@ -1,0 +1,21 @@
+# Keep in repo but don't apply
+LICENSE
+README.md
+
+TODO.md
+.DS_Store
+**/.DS_Store
+~/.oh-my-zsh/cache
+~/.env
+
+# macOS-only ignores (Linux files to skip on macOS)
+{{ if eq .chezmoi.os "darwin" }}
+.vim/python.vim
+{{ end }}
+
+# Linux-only ignores (macOS files to skip on Linux)
+{{ if eq .chezmoi.os "linux" }}
+darwin-chrome-policies.sh
+.local/bin/pinentry-auto
+.config/chrome
+{{ end }}
