@@ -7,6 +7,8 @@ TODO.md
 **/.DS_Store
 ~/.oh-my-zsh/cache/**
 ~/.env
+proxy.pac
+bookmarks.json
 
 # macOS-only ignores (Linux files to skip on macOS)
 {{ if eq .chezmoi.os "darwin" }}
