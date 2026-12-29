@@ -20,4 +20,6 @@ bookmarks.json
 darwin-chrome-policies.sh
 .local/bin/pinentry-auto
 .config/chrome
+.ssh/1password.conf
+.ssh/arl_config
 {{ end }}
