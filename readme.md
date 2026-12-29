@@ -13,6 +13,11 @@ sudo usermod -s /usr/bin/zsh littlej
 chezmoi init --ssh git@github.com:burundiocibu/moi.git
 ```
 
+## pushing to a new machine via ssh from an existing machine
+```zsh
+chezmoi ssh duckling
+```
+
 ## Using yubey cert for ssh auth
 
 ```bash
