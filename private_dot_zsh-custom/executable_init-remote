@@ -1,0 +1,58 @@
+#!/bin/bash
+# Set up ssh to an Ubuntu x86_64 host that has no internet access, and copy
+# everything chezmoi needs into its ~/Downloads/chezmoi. .chezmoiexternal.toml
+# uses the archives there when they exist. Rerun to refresh the mirror.
+set -euo pipefail
+
+if [ $# -ne 1 ]; then
+    echo "usage: ${0##*/} host" >&2
+    exit 1
+fi
+host=$1
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+mirror=$work/chezmoi
+mkdir "$mirror"
+
+# Build the mirror first, so a failed download leaves the host untouched.
+echo "Downloading chezmoi, oh-my-zsh and zsh-syntax-highlighting"
+releases=https://github.com/twpayne/chezmoi/releases
+tag=$(basename "$(curl -fsSL -o /dev/null -w '%{url_effective}' $releases/latest)")
+bin=chezmoi-linux-amd64-musl    # static, so the host's glibc doesn't matter
+curl -fsSL -o "$work/$bin" "$releases/download/$tag/$bin"
+curl -fsSL -o "$work/checksums" "$releases/download/$tag/chezmoi_${tag#v}_checksums.txt"
+(cd "$work" && awk -v f=$bin '$2 == f' checksums > sum && [ -s sum ] && shasum -a 256 -c sum)
+install -m 755 "$work/$bin" "$mirror/chezmoi"
+
+curl -fsSL -o "$mirror/ohmyzsh.tar.gz" \
+    https://github.com/ohmyzsh/ohmyzsh/archive/master.tar.gz
+curl -fsSL -o "$mirror/zsh-syntax-highlighting.tar.gz" \
+    https://github.com/zsh-users/zsh-syntax-highlighting/archive/master.tar.gz
+
+src=$(chezmoi source-path)
+if [ -n "$(git -C "$src" status --porcelain)" ]; then
+    echo "warning: uncommitted changes in $src will not be included" >&2
+fi
+git -C "$src" bundle create -q "$mirror/moi.bundle" HEAD main
+
+ssh-keygen -R "$host" || true
+ssh-keyscan -q "$host" >> ~/.ssh/known_hosts
+ssh-copy-id -i ~/.ssh/littlej4_rsa.pub "$host"
+
+echo "Copying to $host:Downloads/chezmoi"
+ssh "$host" 'mkdir -p ~/Downloads/chezmoi
+for c in git zsh; do
+    command -v $c >/dev/null || echo "warning: $c is not installed on this host" >&2
+done'
+scp -pq "$mirror"/* "$host:Downloads/chezmoi/"
+
+cat <<'EOF'
+
+Done. For a first install, run this on the host:
+  install -D -m 755 ~/Downloads/chezmoi/chezmoi ~/.local/bin/chezmoi
+  ~/.local/bin/chezmoi init --apply ~/Downloads/chezmoi/moi.bundle
+
+To update an existing install from the refreshed mirror:
+  ~/.local/bin/chezmoi update --refresh-externals
+EOF
